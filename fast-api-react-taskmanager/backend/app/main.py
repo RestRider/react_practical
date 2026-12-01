@@ -5,16 +5,13 @@ from .tasks.router import tasks_router
 
 app = FastAPI()
 
-origins = [
-    "http://localhost:8080"
-]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,  
-    allow_credentials=True,  
-    allow_methods=["*"],  
-    allow_headers=["*"],  
+    allow_origins=[],
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 api_v1_router = APIRouter(prefix="/api/v1")
